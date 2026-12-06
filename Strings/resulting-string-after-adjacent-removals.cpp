@@ -5,10 +5,8 @@ public:
         int N = s.length();
         string answer = "";
         while (N >= 2) {
-            
-            int M = N;
-            string temp = "";
-            for (int idx = 1; idx < M; idx++) {
+            int position = -1;
+            for (int idx = 1; idx < N; idx++) {
                 char prev = s[idx - 1];
                 char current = s[idx];
 
@@ -17,25 +15,37 @@ public:
 
                 int diff = abs(prevIndex - currentIndex);
 
-                cout << prev << " " << current << " " << diff << endl;
+                // cout << prev << " " << current << " has diff " << diff << endl;
 
                 if (diff == 1 || diff == 25) {
-                    // we can skip this pair
-                    if (temp.length() > 0) temp.pop_back();
-                    idx += 1;
-                } else {
-                    // if we add now
-                    temp += prev;
-                    temp += current;
+                    position = idx - 1;
+                    break;
                 }
+
             }
 
 
-            answer = temp;
-            if (temp == s) break;
-            N = temp.length();           
+
+            if (position != -1) {
+                string prefix = "";
+                string suffix = "";
+
+                if (position - 1 >= 0) {
+                    prefix = s.substr(0, position);
+                }
+
+
+                if (position + 2 < N) {
+                    suffix = s.substr(position + 2);
+                }
+
+                s = prefix + suffix;
+                N = s.length();
+            } else {
+                break;
+            }
         }
 
-        return answer;
+        return s;
     }
 };
