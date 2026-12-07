@@ -1,51 +1,33 @@
-// https://leetcode.com/problems/resulting-string-after-adjacent-removals/
+// https://leetcode.com/problems/resulting-string-after-adjacent-removals/?envType=daily-question&envId=2026-12-05
+
+// Time: O(N) | Space: O(N)
 class Solution {
 public:
     string resultingString(string s) {
         int N = s.length();
         string answer = "";
-        while (N >= 2) {
-            int position = -1;
-            for (int idx = 1; idx < N; idx++) {
-                char prev = s[idx - 1];
-                char current = s[idx];
-
-                int prevIndex = prev - 'a';
-                int currentIndex = current - 'a';
-
-                int diff = abs(prevIndex - currentIndex);
-
-                // cout << prev << " " << current << " has diff " << diff << endl;
-
+        int pos = 0;
+        while (pos < N) {
+            bool isValid = true;
+            if (!answer.empty()) {
+                // compare with last character
+                char last = answer.back();
+                int prev = last - 'a';
+                int current = s[pos] - 'a';
+                int diff = abs(prev - current);
                 if (diff == 1 || diff == 25) {
-                    position = idx - 1;
-                    break;
+                    answer.pop_back();
+                    isValid = false;
                 }
-
             }
 
-
-
-            if (position != -1) {
-                string prefix = "";
-                string suffix = "";
-
-                if (position - 1 >= 0) {
-                    prefix = s.substr(0, position);
-                }
-
-
-                if (position + 2 < N) {
-                    suffix = s.substr(position + 2);
-                }
-
-                s = prefix + suffix;
-                N = s.length();
-            } else {
-                break;
+            if (isValid) {
+                answer += s[pos];
             }
+
+            pos += 1;
         }
 
-        return s;
+        return answer;
     }
 };
