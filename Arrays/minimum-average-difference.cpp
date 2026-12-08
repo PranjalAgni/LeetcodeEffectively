@@ -42,3 +42,33 @@ public:
         return answer;
     }
 };
+
+// December 8th 2026
+// Solved using O(1) space approach
+// Decent problem
+class Solution {
+public:
+    int minimumAverageDifference(vector<int>& nums) {
+        int N = nums.size();
+        long long total = 0;
+        for (int& elt: nums) {
+            total += elt;
+        }
+
+        long long prefixSum = 0;
+        int minIndex = 0;
+        long long answer = INT_MAX;
+
+        for (int idx = 0; idx < N; idx++) {
+            prefixSum += nums[idx];
+            long long first = prefixSum / (idx + 1);
+            long long second = (idx == N - 1) ? 0 : (total - prefixSum) / (N - 1 - idx);
+            long long current = abs(first - second);
+            if (current < answer) {
+                answer = current;
+                minIndex = idx;
+            }
+        }
+        return minIndex;
+    }
+};
